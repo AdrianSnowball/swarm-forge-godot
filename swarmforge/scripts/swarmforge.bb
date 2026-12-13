@@ -300,13 +300,13 @@
 
 (defn install-commit-msg-hook! [ctx]
   (let [dir (git-hooks-dir ctx)
-        hook (fs/path dir "commit-msg")
-        bb (str (fs/absolutize (fs/path (:script-dir ctx) "commit_msg_hook.bb")))]
+        hook (fs/path dir "commit-msg")]
     (fs/create-dirs dir)
     (spit (str hook)
           (str "#!/usr/bin/env bash\n"
                "set -euo pipefail\n"
-               "exec bb " (sq bb) " \"$@\"\n"))
+               "HOOK_DIR=\"$(cd \"$(dirname \"$0\")/../..\" && pwd)\"\n"
+               "exec bb \"$HOOK_DIR/swarmforge/scripts/commit_msg_hook.bb\" \"$@\"\n"))
     (fs/set-posix-file-permissions hook "rwxr-xr-x")))
 
 (defn prepare-workspace! [ctx]

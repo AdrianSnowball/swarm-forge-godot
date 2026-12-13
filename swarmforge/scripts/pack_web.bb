@@ -2066,7 +2066,7 @@
 (defn serve! [root port-str]
   (let [root (require-root! root)
         server (http/run-server (http-handler root)
-                                {:ip "127.0.0.1"
+                                {:ip "0.0.0.0"
                                  :port (parse-port port-str)
                                  :worker-count 8
                                  :legacy-return-value? false})

@@ -1,9 +1,9 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 
 TERMINAL_ADAPTERS_DIR="${SCRIPT_DIR:-$(cd "$(dirname "$0")" && pwd)}/terminal-adapters"
 
 normalize_terminal_backend() {
-  local backend="${1:l}"
+  local backend="${1,,}"
 
   case "$backend" in
     iterm|iterm2|iterm.app)

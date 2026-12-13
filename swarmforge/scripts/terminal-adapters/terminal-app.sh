@@ -1,4 +1,4 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 
 terminal_backend_label() {
   echo "Terminal"

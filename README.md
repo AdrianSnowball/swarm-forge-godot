@@ -44,13 +44,18 @@ swarmforge/        SwarmForge configuration, roles, constitution, and runtime sc
 ## Prerequisites
 
 - Godot 4.3+
-- `zsh`, `git`, `tmux`, Babashka (`bb`)
+- `git`, `bash` (Git Bash on Windows), `tmux`, Babashka (`bb`)
+- Windows Terminal (`wt.exe`) for session management on Windows
 - At least one configured agent backend (`claude`, `codex`, `grok`, or `copilot`)
 
-## Usage
+## Usage (Windows)
+
+From Git Bash:
 
 ```sh
 ./swarm
 ```
+
+Set `SWARMFORGE_TERMINAL=windows-terminal` to use Windows Terminal for agent sessions (auto-detected if `wt.exe` is on PATH).
 
 This starts the three-role pipeline. The Architect receives tasks first, designs the structure, hands off to the Developer for implementation, who then hands off to the SDET for testing. The SDET can send defects back to the Developer via back-one propagation.

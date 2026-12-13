@@ -1,0 +1,42 @@
+# Godot Engineering Rules
+
+## Project Structure
+- This is a Godot 4.x project using GDScript as the primary language.
+- The project root contains `project.godot` as the engine configuration.
+- Scenes live under `scenes/` organized by domain (e.g., `scenes/ui/`, `scenes/world/`, `scenes/entities/`).
+- Reusable scripts live under `scripts/` organized by responsibility (e.g., `scripts/systems/`, `scripts/components/`, `scripts/resources/`).
+- Autoloads (singletons) live under `scripts/autoloads/`.
+- Custom resources live under `resources/`.
+- Assets (sprites, audio, fonts, shaders) live under `assets/` with subdirectories by type.
+- Test scenes and scripts live under `tests/`.
+
+## GDScript Standards
+- Use static typing everywhere: `var speed: float = 10.0`, `func move(delta: float) -> void:`.
+- Use `class_name` declarations for scripts that are referenced by other scripts.
+- Prefer signals over direct references between sibling nodes. Connect signals in `_ready()` or via the editor.
+- Use `@export` for inspector-tunable values. Group related exports with `@export_group`.
+- Use `@onready` for node references instead of `get_node()` in `_ready()`.
+- Prefer composition (child nodes with scripts) over deep inheritance hierarchies.
+- Keep `_process` and `_physics_process` bodies minimal. Delegate complex logic to dedicated methods.
+- Use `StringName` (&"name") for signal names, input actions, and animation names used in hot paths.
+
+## Scene Architecture
+- One root scene type per file. Do not pack unrelated node trees into one scene.
+- Use packed scenes (`PackedScene`) and `instantiate()` for dynamic object creation.
+- Prefer scene inheritance for variants of the same entity (e.g., base_enemy.tscn -> goblin.tscn).
+- Keep scene trees shallow where possible. Deep nesting makes refactoring difficult.
+
+## State Management
+- Use an autoload for global game state (e.g., `GameManager`).
+- Use the `Resource` system for shared data (player stats, inventory items, configuration).
+- Prefer finite state machines for complex entity behavior. Implement as a `StateMachine` node with `State` children.
+
+## Performance
+- Use `call_deferred()` for operations that modify the scene tree during callbacks.
+- Pool frequently instantiated objects (projectiles, particles, pickups) instead of creating and freeing them each frame.
+- Use `Area2D`/`Area3D` for detection zones rather than manual distance checks.
+
+## Version Control
+- Do not commit `.godot/` cache directories or `*.import` reimport artifacts.
+- Commit `.tres` and `.tscn` files (text-based resource and scene formats). Avoid binary `.res` formats.
+- The `.gitignore` must exclude `.godot/`, `*.tmp`, and OS-specific files.

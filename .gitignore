@@ -1,0 +1,20 @@
+# Godot
+.godot/
+*.tmp
+*.import
+
+# SwarmForge runtime
+.swarmforge/
+.worktrees/
+tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# On Windows (MSYS/Git Bash), delegate to WSL where tmux is available.
+if [[ "$(uname -s)" == MINGW* || "$(uname -s)" == MSYS* ]]; then
+  WIN_DIR="$(cygpath -w "$SCRIPT_DIR")"
+  WSL_DIR="$(wsl.exe -e wslpath -a "$WIN_DIR" 2>/dev/null | tr -d '\r')"
+  exec wsl.exe -e bash -lc "cd '${WSL_DIR}' && bash ./swarmforge/scripts/swarmforge.sh $*"
+fi
+
 exec "$SCRIPT_DIR/swarmforge/scripts/swarmforge.sh" "$@"

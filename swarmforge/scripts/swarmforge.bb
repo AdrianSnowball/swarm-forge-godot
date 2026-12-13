@@ -304,7 +304,7 @@
         bb (str (fs/absolutize (fs/path (:script-dir ctx) "commit_msg_hook.bb")))]
     (fs/create-dirs dir)
     (spit (str hook)
-          (str "#!/usr/bin/env zsh\n"
+          (str "#!/usr/bin/env bash\n"
                "set -euo pipefail\n"
                "exec bb " (sq bb) " \"$@\"\n"))
     (fs/set-posix-file-permissions hook "rwxr-xr-x")))
@@ -616,7 +616,7 @@
                     " && load_terminal_backend " (sq (:terminal-backend ctx))
                     " && " command
                     (apply str (map #(str " " (sq %)) args)))]
-    ["zsh" "-c" script]))
+    ["bash" "-c" script]))
 
 (defn terminal-call [ctx command & args]
   (apply process/sh (apply adapter-script ctx command args)))

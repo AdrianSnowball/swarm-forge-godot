@@ -42,7 +42,7 @@
                     " && load_terminal_backend " (sq backend)
                     " && " command
                     (apply str (map #(str " " (sq %)) args)))]
-    ["zsh" "-c" script]))
+    ["bash" "-c" script]))
 
 (defn terminal-ok? [script-dir working-dir tmux-socket backend command & args]
   (zero? (:exit (apply process/sh (concat [{:continue true}]
